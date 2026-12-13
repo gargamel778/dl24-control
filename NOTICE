@@ -1,0 +1,7 @@
+DL24 Control
+Copyright (c) 2026 gargamel778, MIT License (see LICENSE).
+
+This license covers this repository except:
+- esphome/ : derived from 1RandomDev/atorch-bw150-esphome, GNU GPL v3.0 (esphome/LICENSE).
+- docs/1randomdev/ : photos by 1RandomDev, GNU GPL v3.0 (docs/1randomdev/LICENSE).
+ATORCH's PC software and firmware are not included in this repository.
