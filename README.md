@@ -30,7 +30,13 @@ with CSV and PNG export, and the load's settings page. SwiftUI, macOS 14+, no de
 The unit is a DL24P with the newer **AC6321A board** (USB HID `0483:5750`, "ATORCH DL24 V1.0.9" as
 shipped). That board also carries the footprints for a Tuya Wi-Fi module, which the DL24 firmware
 ignores and the BW150 firmware talks to over the Tuya serial protocol. The approach follows
-[1RandomDev/atorch-bw150-esphome](https://github.com/1RandomDev/atorch-bw150-esphome).
+[1RandomDev/atorch-bw150-esphome](https://github.com/1RandomDev/atorch-bw150-esphome). Only this
+newer board variant can take the BW150 firmware; it has the USB-C "PC-USB / HID Data" port:
+
+<img src="docs/1randomdev/atorch-dl24-new-variant.jpg" alt="The new DL24 board variant, top side, with the USB-C PC-USB HID Data port" width="560">
+
+*The new DL24 board variant. Photo: [1RandomDev](https://github.com/1RandomDev/atorch-bw150-esphome)
+([source](https://github.com/1RandomDev/atorch-bw150-esphome/blob/c9c8a1c0857a2e13540c065446a72b1cf4f5ad13/images/atorch-dl24-new-variant.jpg)), GPL-3.0.*
 
 ### 1.1 ESP-12F added to the load's board
 
@@ -38,11 +44,20 @@ Two module footprints sit on the **bottom side** of the board, wired to the same
 UART: a flat ESP-12F-sized footprint (Tuya CB3S/WB3S layout) and a slot next to the beeper for an
 upright 2S module (Tuya CB2S, the BW150's stock module).
 
-- **ESP-12F on the flat footprint**, lying flat, **antenna toward the slot**. Seen from the bottom
-  with the antenna down:
+| Before | After |
+|---|---|
+| ![The empty Tuya module footprint on the underside of the board, an ESP-12F beside it](docs/1randomdev/esp8266-footprint.jpg) | ![The ESP-12F soldered on, with the 10 kΩ resistors and a wire along its right edge](docs/1randomdev/esp8266-soldered.jpg) |
+| The empty footprint on the underside, an ESP-12F beside it | The ESP-12F soldered on, the resistors and the wire along its right edge |
+
+*Photos: [1RandomDev](https://github.com/1RandomDev/atorch-bw150-esphome), from
+[atorch-bw150-esphome](https://github.com/1RandomDev/atorch-bw150-esphome/tree/c9c8a1c0857a2e13540c065446a72b1cf4f5ad13/images),
+GPL-3.0, unmodified ([details](docs/1randomdev/README.md)).*
+
+- **ESP-12F on the flat footprint**, lying flat, **antenna toward the slot** (as in the photo).
+  Seen from the bottom with the antenna down:
   - left column, top to bottom: GND, GPIO15, GPIO2, GPIO0, GPIO4, GPIO5, RXD, TXD;
   - right column, top to bottom: VCC, GPIO13, GPIO12, GPIO14, GPIO16, EN, ADC, RST.
-- **Three 10 kΩ resistors** (marked "103"), as in 1RandomDev's photo:
+- **Three 10 kΩ resistors** (marked "103"), as in 1RandomDev's photo above:
   - **GPIO15 to GND** (across the top two pins on the left);
   - **EN to VCC**;
   - **RST to VCC** (a wire runs down the right edge from VCC to both).
@@ -208,7 +223,8 @@ On this unit (BW150 1.1.0), December 2026:
   [BW150](http://en.atorch.cn/NewsDetail.aspx?ID=84).
 
 The ESPHome configs in `esphome/` are derived from 1RandomDev's GPL-3.0 config and stay under its
-terms. ATORCH, BenFang, DL24, BW150 and BW600 are names of their owners; this project is not
+terms. The hardware photos in `docs/1randomdev/` are 1RandomDev's, copied unmodified from that
+project with its GPL-3.0 license ([details](docs/1randomdev/README.md)). ATORCH, BenFang, DL24, BW150 and BW600 are names of their owners; this project is not
 affiliated with or endorsed by ATORCH or any project above.
 
 ## Disclaimer
