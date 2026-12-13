@@ -9,12 +9,20 @@
 # same designated requirement (team and bundle id) from build to build, so the keychain's "Always
 # Allow" for the Wi-Fi password survives rebuilds; an ad hoc one changes with every build.
 #
+# For release.sh: DL24_BINARY (use this built binary, skip `swift build`), DL24_OUT (folder for the
+# .app, default here), DL24_VERSION (CFBundleShortVersionString, default 0.1.0),
+# DL24_SIGN_IDENTITY=- (ad hoc, no developer identity in the bundle).
+#
 # Demo and captures (no device reached):
 #   DL24_DEMO=1 "DL24 Control.app/Contents/MacOS/DL24Control"
 #   DL24_DEMO=1 DL24_PAGE=test DL24_CAPTURE=captures/test.png "DL24 Control.app/Contents/MacOS/DL24Control"
 set -eu
 cd "$(dirname "$0")"
-swift build -c release
+binary="${DL24_BINARY:-}"
+if [ -z "$binary" ]; then
+    swift build -c release
+    binary=.build/release/DL24Control
+fi
 # The icon: AppIcon.svg (design F1, icons/f-bolt-fan-green.svg) rendered to AppIcon.icns with
 # rsvg-convert (librsvg) and iconutil. Without rsvg-convert an existing AppIcon.icns is kept.
 if command -v rsvg-convert >/dev/null 2>&1 && [ -f AppIcon.svg ]; then
@@ -27,10 +35,12 @@ if command -v rsvg-convert >/dev/null 2>&1 && [ -f AppIcon.svg ]; then
     done
     iconutil -c icns "$set_dir" -o AppIcon.icns
 fi
-app="DL24 Control.app"
+out="${DL24_OUT:-.}"
+mkdir -p "$out"
+app="$out/DL24 Control.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-cp .build/release/DL24Control "$app/Contents/MacOS/"
+cp "$binary" "$app/Contents/MacOS/DL24Control"
 if [ -f AppIcon.icns ]; then cp AppIcon.icns "$app/Contents/Resources/"; fi
 cat > "$app/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -42,7 +52,7 @@ cat > "$app/Contents/Info.plist" <<EOF
   <key>CFBundleIdentifier</key><string>local.dl24control</string>
   <key>CFBundleExecutable</key><string>DL24Control</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundleShortVersionString</key><string>${DL24_VERSION:-0.1.0}</string>
   <key>CFBundleVersion</key><string>2</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
@@ -56,16 +66,16 @@ identity="${DL24_SIGN_IDENTITY:-}"
 if [ -z "$identity" ]; then
     identity=$(security find-identity -p codesigning -v 2>/dev/null | awk '/"Apple Development: / {print $2; exit}')
 fi
-if [ -n "$identity" ]; then
+if [ -n "$identity" ] && [ "$identity" != "-" ]; then
     codesign --force --timestamp=none --sign "$identity" "$app" >/dev/null
     echo "signed with $(codesign -dvv "$app" 2>&1 | sed -n 's/^Authority=\(Apple Development\).*/\1/p' | head -n 1) ($identity)"
 else
     codesign --force --sign - "$app" >/dev/null
-    echo "signed ad hoc (no Apple Development identity found)"
+    echo "signed ad hoc (no developer identity in the bundle)"
 fi
-echo "built $(pwd)/$app"
+echo "built $app"
 if [ "${1:-}" = "--install" ]; then
-    rm -rf "/Applications/$app"
+    rm -rf "/Applications/DL24 Control.app"
     cp -R "$app" /Applications/
-    echo "installed /Applications/$app"
+    echo "installed /Applications/DL24 Control.app"
 fi

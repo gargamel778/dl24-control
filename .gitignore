@@ -5,3 +5,4 @@ DL24 Control.app/
 .DS_Store
 esphome/secrets.yaml
 xcuserdata/
+dist/

@@ -124,6 +124,15 @@ limits power at 150 W was not tested (the supply available could not deliver mor
 
 ## 2. The app
 
+### Download
+
+The [Releases](../../releases) page has `DL24-Control-<version>-macOS.zip`: universal (Apple silicon and
+Intel), macOS 14 or later, **signed ad hoc and not notarized**. Check its SHA-256 against the
+`.sha256` file, unzip, move `DL24 Control.app` to Applications. macOS blocks the first launch:
+open it once, then System Settings, Privacy & Security, **Open Anyway** (or run
+`xattr -dr com.apple.quarantine "/Applications/DL24 Control.app"`). The keychain asks once for
+the Wi-Fi password per version; choose Always Allow. `./release.sh <version>` builds the same zip.
+
 ### Build and run
 
 ```bash
@@ -204,6 +213,21 @@ On this unit (BW150 1.1.0), December 2026:
   cut-off switched the load off within 0.5 s. Zero data cleared the counters after a run. CV held
   10.00 V at 1.008 A once Go on was pressed. With the load on the computer's USB at the same time,
   the supply's own current reading was about 12 % low: a second ground path through the computer.
+- **Highest load from that supply** (the DPS-150 fed by a USB-C PD charger, 20 V; load in CC over
+  Wi-Fi; the supply's current limit 5.1 A and OPP 85 W as guards):
+
+  | Supply set | Supply read | Load read | Result |
+  |---|---|---|---|
+  | 12 V, load 4 A | 3.989 A, 47.9 W | 11.75 V, 3.999 A, MOSFET 33 °C | held |
+  | 12 V, load 5 A | 4.989 A, 59.9 W | 11.68 V, 4.998 A, MOSFET 38 °C | held |
+  | 13 V, load 5 A | 5.001 A, **65.0 W** | 12.67 V, 4.998 A, MOSFET 43 °C | held 17 s, input still 19.97 V |
+  | 14 V, load 5 A (70 W) | - | switched off by its cut-off when the input went | the supply's input under-voltage protection tripped 0.5 s into the step |
+  | 13.5 V, load 5 A | 4.970 A, **67.1 W** | - | held 6 s, then switched off by hand |
+
+  The limit here was the charger feeding the supply (about 67-70 W out), not the DPS-150 (150 W)
+  and not the load (180 W class, its OPP at 185 W). The load's currents agreed with the supply's
+  within 0.2 % at 4-5 A. So the load was not tested above 67 W, and whether the BW150 firmware
+  enforces a 150 W limit on this unit is still open.
 - ESPHome 2026.11 sends a number entity's `value` as text (`"3.20"`) and a sensor's as a number; the
   parser takes both.
 
