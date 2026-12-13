@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A3A6E"/><stop offset="1" stop-color="#07122A"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#56657C"/><stop offset=".5" stop-color="#D5DDE8"/><stop offset="1" stop-color="#56657C"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8CFFD0"/><stop offset="1" stop-color="#1FB8E8"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16"/><feOffset dy="12" result="o"/>
+      <feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="22" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="sq"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)" filter="url(#drop)"/>
+  <g clip-path="url(#sq)">
+    <rect x="100" y="600" width="824" height="44" fill="#8E9BB0"/>
+    <g fill="url(#fin)">
+      <rect x="150" y="640" width="48" height="300" rx="10"/>
+      <rect x="230" y="640" width="48" height="300" rx="10"/>
+      <rect x="310" y="640" width="48" height="300" rx="10"/>
+      <rect x="390" y="640" width="48" height="300" rx="10"/>
+      <rect x="470" y="640" width="48" height="300" rx="10"/>
+      <rect x="550" y="640" width="48" height="300" rx="10"/>
+      <rect x="630" y="640" width="48" height="300" rx="10"/>
+      <rect x="710" y="640" width="48" height="300" rx="10"/>
+      <rect x="790" y="640" width="48" height="300" rx="10"/>
+    </g>
+    <rect x="100" y="100" width="824" height="300" fill="#FFFFFF" opacity="0.05"/>
+  </g>
+  <path d="M585 150 L335 585 L492 585 L430 880 L705 420 L545 420 L630 150 Z" fill="url(#bolt)" stroke="#06283A" stroke-width="14" stroke-linejoin="round" filter="url(#glow)"/>
+</svg>

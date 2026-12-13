@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A3446"/><stop offset="1" stop-color="#0C111B"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16"/><feOffset dy="12" result="o"/>
+      <feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)" filter="url(#drop)"/>
+  <rect x="178" y="206" width="668" height="500" rx="46" fill="#050A12" stroke="#3A4A66" stroke-width="10"/>
+  <g stroke="#1C2A40" stroke-width="5">
+    <line x1="210" y1="330" x2="814" y2="330"/><line x1="210" y1="455" x2="814" y2="455"/><line x1="210" y1="580" x2="814" y2="580"/>
+    <line x1="330" y1="236" x2="330" y2="676"/><line x1="460" y1="236" x2="460" y2="676"/><line x1="590" y1="236" x2="590" y2="676"/><line x1="720" y1="236" x2="720" y2="676"/>
+  </g>
+  <path d="M222 290 L800 306" fill="none" stroke="#2EE59D" stroke-width="16" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M222 640 H320 V560 H430 V475 H545 V390 H660 V470 H800" fill="none" stroke="#34D3F5" stroke-width="24" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)"/>
+  <circle cx="300" cy="812" r="34" fill="#2DBE60"/>
+  <circle cx="400" cy="812" r="34" fill="#E5484D"/>
+  <rect x="520" y="778" width="230" height="68" rx="34" fill="#1B2638" stroke="#3A4A66" stroke-width="6"/>
+  <rect x="540" y="796" width="120" height="32" rx="16" fill="#34D3F5" opacity="0.85"/>
+</svg>

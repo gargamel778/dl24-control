@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#1E4A5E"/><stop offset="1" stop-color="#071520"/>
+    </radialGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16"/><feOffset dy="12" result="o"/>
+      <feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)" filter="url(#drop)"/>
+  <circle cx="512" cy="540" r="330" fill="#0A1826" stroke="#2F4A60" stroke-width="12"/>
+  <g fill="none" stroke-width="48">
+    <path d="M269.5 680 A280 280 0 0 1 512 260" stroke="#2EE59D"/>
+    <path d="M512 260 A280 280 0 0 1 754.5 400" stroke="#F5D33C"/>
+    <path d="M754.5 400 A280 280 0 0 1 754.5 680" stroke="#FF4D6A"/>
+  </g>
+  <g stroke="#C9D6E6" stroke-width="10" stroke-linecap="round">
+    <line x1="300.6" y1="661.8" x2="321.4" y2="649.8"/>
+    <line x1="283.5" y1="590.8" x2="307.0" y2="586.6"/>
+    <line x1="293.9" y1="511.8" x2="317.4" y2="515.0"/>
+    <line x1="329.1" y1="440.0" x2="349.4" y2="452.0"/>
+    <line x1="385.0" y1="383.6" x2="399.7" y2="402.4"/>
+    <line x1="455.5" y1="347.3" x2="462.2" y2="370.0"/>
+    <line x1="512" y1="335" x2="512" y2="360"/>
+    <line x1="568.5" y1="347.3" x2="561.8" y2="370.0"/>
+    <line x1="639.0" y1="383.6" x2="624.3" y2="402.4"/>
+    <line x1="694.9" y1="440.0" x2="674.6" y2="452.0"/>
+    <line x1="730.1" y1="511.8" x2="706.6" y2="515.0"/>
+    <line x1="740.5" y1="590.8" x2="717.0" y2="586.6"/>
+    <line x1="723.4" y1="661.8" x2="702.6" y2="649.8"/>
+  </g>
+  <path d="M498 552 L640 318 L526 532 Z" fill="#FF9F43" stroke="#FF9F43" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="512" cy="540" r="44" fill="#E6EDF6"/>
+  <circle cx="512" cy="540" r="16" fill="#0A1826"/>
+  <rect x="352" y="700" width="320" height="100" rx="22" fill="#04090F" stroke="#2F4A60" stroke-width="8"/>
+  <text x="512" y="773" text-anchor="middle" font-family="Menlo, Monaco, monospace" font-weight="bold" font-size="72" fill="#2EE59D">2.000A</text>
+</svg>

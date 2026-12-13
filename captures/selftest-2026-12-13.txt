@@ -1,0 +1,37 @@
+22:52:26.956 status: USB: waiting for the load (0483:5750)
+22:52:26.961 status: USB: ATORCH BW150 V1.1.0
+22:52:27.287 before: mode CC set 1.000 cutoff 3.20 OCP 25.00 OPP 185.0 OText 75 OTmos 100 timer 0:00 bright 9/3 standby 60 s
+22:52:27.287 input: 0.000 V 0.0000 A, load off
+22:52:27.587 PASS mode CC: read back mode CC set 1.0
+22:52:27.887 PASS mode CV: read back mode CV set 5.0
+22:52:28.188 PASS mode CR: read back mode CR set 5.0
+22:52:28.487 PASS mode CP: read back mode CP set 5.0
+22:52:28.787 PASS mode back to CC: read back mode CC
+22:52:28.788 set values per mode: CC 1.0, CV 5.0, CR 5.0, CP 5.0
+22:52:29.087 PASS set value (CC) 1.0 -> 0.5: read back 0.5
+22:52:29.387 PASS set value (CC) back to 1.0: read back 1.0
+22:52:29.687 PASS cut-off V 3.200050115585327 -> 3.3000501155853272: read back 3.3000500202178955
+22:52:29.987 PASS cut-off V back to 3.200050115585327: read back 3.200050115585327
+22:52:30.287 PASS OCP A 25.0 -> 24.0: read back 24.0
+22:52:30.587 PASS OCP A back to 25.0: read back 25.0
+22:52:30.887 PASS OPP W 185.0 -> 184.0: read back 184.0
+22:52:31.187 PASS OPP W back to 185.0: read back 185.0
+22:52:31.486 PASS over-temp ext C 75.0 -> 74.0: read back 74.0
+22:52:31.787 PASS over-temp ext C back to 75.0: read back 75.0
+22:52:32.087 PASS over-temp MOSFET C 100.0 -> 99.0: read back 99.0
+22:52:32.387 PASS over-temp MOSFET C back to 100.0: read back 100.0
+22:52:32.687 PASS time limit 0:0 -> 1:30: read back 1:30
+22:52:32.987 PASS time limit back to 0:0: read back 0:0
+22:52:33.287 PASS display brightness 9 -> 5: read back 5
+22:52:33.587 PASS display brightness back to 9: read back 9
+22:52:33.888 PASS standby brightness 3 -> 6: read back 6
+22:52:34.188 PASS standby brightness back to 3: read back 3
+22:52:34.488 PASS standby time s 60 -> 30: read back 30
+22:52:34.787 PASS standby time s back to 60: read back 60
+22:52:37.812 FAIL zero data: 0.5 mAh 0.0 Wh
+22:52:38.210 load ON (cut-off 3.20 V): on, 0.000 V 0.0000 A
+22:52:39.570 PASS load OFF (cut-off 3.20 V)
+22:52:39.570 PASS load ON
+22:52:40.168 after:  mode CC set 1.000 cutoff 3.20 OCP 25.00 OPP 185.0 OText 75 OTmos 100 timer 0:00 bright 9/3 standby 60 s
+22:52:40.168 PASS every setting as found; load off
+22:52:40.168 1 FAILED
