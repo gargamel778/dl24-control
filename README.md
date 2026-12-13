@@ -23,7 +23,8 @@ with CSV and PNG export, and the load's settings page. SwiftUI, macOS 14+, no de
 2. [The app](#2-the-app)
 3. [What was tested](#3-what-was-tested)
 4. [Original projects and sources](#4-original-projects-and-sources)
-5. [Disclaimer](#disclaimer)
+5. [License](#license)
+6. [Disclaimer](#disclaimer)
 
 ## 1. The modifications
 
@@ -103,7 +104,9 @@ unchanged (Tuya on the module's TX/RX at 115200 baud, logger on no UART). Put yo
 | Flasher used | **BW600 PC Application V1.0.8**, `Load_Application.exe` (SHA-256 `80ba4378f4c616e9e2b5c99fa893ff8e3ce03c7b3816a266618ce3d64c9bcc31`), Windows | ATORCH [DL24/P page](http://en.atorch.cn/NewsDetail.aspx?ID=87), [zip](http://en.atorch.cn/upload/file/20260415/6391184967923784315103172.zip) |
 | To go back | `DL24-6321-APP-1-0-9.bin` (as shipped) or `DL24-6321-APP-1-1-0`, with the same app | [1.0.9 zip](http://en.atorch.cn/upload/file/20250218/6387546619216427217340721.zip), [1.1.0 zip](http://en.atorch.cn/upload/file/20260114/6390399848614602275719555.zip) |
 
-The vendor publishes plain-HTTP links without checksums; the hashes above are of the files used.
+**Not included in this repository:** ATORCH's PC application and firmware are the vendor's files and
+are not redistributed here. Download them from ATORCH's pages above and check the SHA-256. The
+vendor publishes plain-HTTP links without checksums; the hashes above are of the files used.
 
 1. On a Windows PC, with nothing on the load's input, connect the load by USB and open the BW600 PC
    Application. Note the calibration and protection values first.
@@ -222,10 +225,17 @@ On this unit (BW150 1.1.0), December 2026:
 - ATORCH downloads: [DL24/P](http://en.atorch.cn/NewsDetail.aspx?ID=87),
   [BW150](http://en.atorch.cn/NewsDetail.aspx?ID=84).
 
-The ESPHome configs in `esphome/` are derived from 1RandomDev's GPL-3.0 config and stay under its
-terms. The hardware photos in `docs/1randomdev/` are 1RandomDev's, copied unmodified from that
-project with its GPL-3.0 license ([details](docs/1randomdev/README.md)). ATORCH, BenFang, DL24, BW150 and BW600 are names of their owners; this project is not
-affiliated with or endorsed by ATORCH or any project above.
+ATORCH, BenFang, DL24, BW150 and BW600 are names of their owners; this project is not affiliated
+with or endorsed by ATORCH or any project above.
+
+## License
+
+- The app and everything else in this repository: [MIT](LICENSE), except:
+- `esphome/`: derived from 1RandomDev's GPL-3.0 ESPHome config, under the
+  [GNU GPL v3.0](esphome/LICENSE).
+- `docs/1randomdev/`: 1RandomDev's photos, copied unmodified, under the
+  [GNU GPL v3.0](docs/1randomdev/LICENSE) ([details](docs/1randomdev/README.md)).
+- ATORCH's PC software and firmware are not part of this repository.
 
 ## Disclaimer
 
